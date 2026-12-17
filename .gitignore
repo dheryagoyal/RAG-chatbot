@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Virtual environment
+.venv/
+
+# Environment configuration
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated vector database and checkpoints
+storage/
+
+# Local educational documents
+data/lesson_plans/
+data/notes/
+
+# Testing cache
+.pytest_cache/
+# Local editor settings
+.vscode/
