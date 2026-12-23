@@ -1,0 +1,23 @@
+from typing import TypedDict, Annotated
+
+from langchain_core.messages import BaseMessage
+
+from langgraph.graph.message import add_messages
+
+
+class ChatState(TypedDict, total=False):
+
+    messages: Annotated[
+        list[BaseMessage],
+        add_messages
+    ]
+
+    question: str
+
+    contextualized_question: str
+
+    retrieved_documents: list[dict]
+
+    context: str
+
+    answer: str
