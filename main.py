@@ -1,4 +1,6 @@
-from src.chatbot import RAGChatbot
+from uuid import uuid4
+
+from src.rag_graph import RAGGraph
 
 
 def main():
@@ -9,38 +11,108 @@ def main():
 
     print("\nInitializing chatbot...")
 
-    chatbot = RAGChatbot()
+    chatbot = RAGGraph()
 
-    print("\nChatbot ready!")
-    print("Type 'exit' to close the chatbot.")
+    try:
 
-    while True:
+        thread_id = input(
+            "\nEnter conversation ID "
+            "(press Enter for new conversation): "
+        ).strip()
 
-        try:
+        if not thread_id:
 
-            question = input("\nYou: ").strip()
+            thread_id = str(uuid4())
 
-            if question.lower() == "exit":
+        print(f"\nConversation ID: {thread_id}")
 
-                print("\nChatbot closed.")
-                break
+        print("\nChatbot ready!")
 
-            response = chatbot.answer(question)
+        print("\nAvailable commands:")
+        print("exit    - Close chatbot")
+        print("new     - Start a new conversation")
+        print("history - View conversation history")
+        print("id      - Show conversation ID")
 
-            print(f"\nChatbot: {response}")
+        while True:
 
-        except ValueError as error:
+            try:
 
-            print(f"\nInput error: {error}")
+                question = input("\nYou: ").strip()
 
-        except KeyboardInterrupt:
+                command = question.lower()
 
-            print("\nChatbot closed.")
-            break
+                if command == "exit":
 
-        except Exception as error:
+                    print("\nChatbot closed.")
+                    break
 
-            print(f"\nError: {error}")
+                if command == "new":
+
+                    thread_id = str(uuid4())
+
+                    print("\nNew conversation started.")
+
+                    print(
+                        f"Conversation ID: {thread_id}"
+                    )
+
+                    continue
+
+                if command == "id":
+
+                    print(
+                        f"Conversation ID: {thread_id}"
+                    )
+
+                    continue
+
+                if command == "history":
+
+                    history = chatbot.get_history(
+                        thread_id
+                    )
+
+                    if not history:
+
+                        print("\nNo conversation history.")
+
+                    for message in history:
+
+                        role = (
+                            "You"
+                            if message.type == "human"
+                            else "Chatbot"
+                        )
+
+                        print(
+                            f"\n{role}: {message.content}"
+                        )
+
+                    continue
+
+                response = chatbot.answer(
+                    question,
+                    thread_id
+                )
+
+                print(f"\nChatbot: {response}")
+
+            except ValueError as error:
+
+                print(f"\nInput error: {error}")
+
+            except Exception as error:
+
+                print(f"\nError: {error}")
+
+    except KeyboardInterrupt:
+
+        print("\nChatbot closed.")
+
+    finally:
+
+        chatbot.close()
 
 
 if __name__ == "__main__":
