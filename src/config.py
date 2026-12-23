@@ -6,22 +6,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
-# Ollama configuration
 OLLAMA_HOST = os.getenv(
-    "OLLAMA_HOST", "http://localhost:11434"
+    "OLLAMA_HOST",
+    "http://localhost:11434"
 )
 
 OLLAMA_MODEL = os.getenv(
-    "OLLAMA_MODEL", "qwen2.5:3b"
+    "OLLAMA_MODEL",
+    "qwen2.5:3b"
 )
 
-# Project directories
 DATA_DIR = BASE_DIR / "data"
+
 LESSON_PLANS_DIR = DATA_DIR / "lesson_plans"
 NOTES_DIR = DATA_DIR / "notes"
+
 STORAGE_DIR = BASE_DIR / "storage"
 
-# Generated storage paths
 FAISS_INDEX_PATH = STORAGE_DIR / "faiss_index"
 METADATA_PATH = STORAGE_DIR / "metadata.json"
 CHECKPOINT_DB_PATH = STORAGE_DIR / "checkpoints.db"
