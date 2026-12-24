@@ -1,0 +1,128 @@
+SUPPLEMENTARY LESSON PLAN
+
+Class: 10
+Subject: Science
+Chapter: Chemical Reactions and Equations
+Chapter ID: SCI10_CH01
+Document Type: Lesson Plan
+Status: Supplementary teaching material, not an official NCERT lesson plan.
+Suggested Duration: 6 periods of 45 minutes each.
+
+1. LEARNING OBJECTIVES
+
+Students should be able to:
+- Identify evidence of chemical reactions.
+- Differentiate physical and chemical changes.
+- Write word equations and chemical equations.
+- Balance chemical equations.
+- Explain the law of conservation of mass.
+- Identify different types of chemical reactions.
+- Explain oxidation and reduction.
+- Explain corrosion and rancidity.
+- Apply chemical reaction concepts to everyday situations.
+
+2. PREREQUISITE KNOWLEDGE
+
+- Elements and compounds.
+- Atoms and molecules.
+- Chemical symbols and formulae.
+- Physical and chemical changes.
+- Basic properties of metals and non-metals.
+
+3. TEACHING SEQUENCE
+
+Period 1: Introduction to chemical reactions
+- Discuss everyday examples of chemical changes.
+- Introduce reactants and products.
+- Explain observable signs of chemical reactions.
+- Discuss changes in colour, temperature and gas formation.
+
+Period 2: Chemical equations
+- Introduce word equations.
+- Convert word equations into chemical equations.
+- Explain balanced and unbalanced equations.
+- Introduce conservation of mass.
+- Practise balancing equations.
+
+Period 3: Combination and decomposition reactions
+- Define combination reactions.
+- Define decomposition reactions.
+- Explain thermal, electrolytic and photochemical decomposition.
+- Discuss exothermic and endothermic reactions.
+
+Period 4: Displacement and double displacement
+- Explain displacement reactions.
+- Introduce relative reactivity of metals.
+- Explain double displacement reactions.
+- Discuss precipitation reactions.
+
+Period 5: Oxidation and reduction
+- Explain oxidation and reduction.
+- Introduce redox reactions.
+- Discuss how oxidation and reduction occur together.
+- Practise identifying oxidation and reduction.
+
+Period 6: Everyday applications and revision
+- Explain corrosion.
+- Explain rancidity.
+- Discuss prevention methods.
+- Revise reaction classifications.
+- Conduct a short assessment.
+
+4. CLASSROOM ACTIVITIES
+
+Activity 1: Balancing equations
+Students use atom-counting tables to balance equations
+and verify conservation of atoms.
+
+Activity 2: Displacement reaction
+Under teacher supervision, observe an iron nail placed
+in copper sulphate solution.
+Discuss the colour change and copper deposition.
+
+Activity 3: Reaction classification
+Provide examples of chemical reactions and ask
+students to classify each reaction.
+
+Activity 4: Corrosion observation
+Observe iron samples kept under different conditions
+and compare the formation of rust over several days.
+
+5. COMMON MISCONCEPTIONS
+
+- Chemical equations can be balanced by changing
+  chemical formula subscripts.
+  Correction: Change coefficients, not subscripts.
+
+- All chemical reactions release heat.
+  Correction: Some reactions absorb heat.
+
+- Oxidation and reduction occur independently in
+  redox reactions.
+  Correction: They occur together.
+
+- Rusting is only a physical change.
+  Correction: Rusting involves chemical changes.
+
+6. ASSESSMENT QUESTIONS
+
+- What is a chemical reaction?
+- Why must chemical equations be balanced?
+- Differentiate combination and decomposition reactions.
+- Explain displacement reactions with an example.
+- Differentiate oxidation and reduction.
+- What is corrosion?
+- How can rancidity be reduced?
+
+7. EXPECTED LEARNING OUTCOMES
+
+Students can write and balance chemical equations,
+classify reactions, identify oxidation and reduction,
+and explain everyday chemical changes.
+
+8. TEACHING AND SAFETY NOTES
+
+Use the corresponding NCERT textbook as the primary
+source for scientific facts and chemical equations.
+Laboratory demonstrations must be supervised by
+a qualified teacher with appropriate safety precautions.

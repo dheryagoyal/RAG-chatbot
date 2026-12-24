@@ -1,9 +1,6 @@
 import pymupdf
 
-from src.config import (
-    LESSON_PLANS_DIR,
-    NOTES_DIR
-)
+from src.config import LESSON_PLANS_DIR, NOTES_DIR
 
 from src.metadata_extractor import extract_metadata
 
@@ -14,14 +11,9 @@ def load_pdf(file_path, document_type):
 
     with pymupdf.open(file_path) as pdf:
 
-        for page_number, page in enumerate(
-            pdf,
-            start=1
-        ):
+        for page_number, page in enumerate(pdf, start=1):
 
-            text = page.get_text(
-                sort=True
-            ).strip()
+            text = page.get_text(sort=True).strip()
 
             if not text:
                 continue
@@ -40,6 +32,29 @@ def load_pdf(file_path, document_type):
     return documents
 
 
+def load_text(file_path, document_type):
+
+    text = file_path.read_text(
+        encoding="utf-8-sig"
+    ).strip()
+
+    if not text:
+        return []
+
+    metadata = extract_metadata(
+        file_path,
+        document_type,
+        None
+    )
+
+    return [
+        {
+            "text": text,
+            "metadata": metadata
+        }
+    ]
+
+
 def load_documents():
 
     documents = []
@@ -56,23 +71,27 @@ def load_documents():
             exist_ok=True
         )
 
-        for file_path in sorted(
-            directory.rglob("*")
-        ):
+        for file_path in sorted(directory.rglob("*")):
 
             if not file_path.is_file():
                 continue
 
-            if file_path.suffix.lower() != ".pdf":
-                continue
+            extension = file_path.suffix.lower()
 
-            print(f"Loading: {file_path.name}")
+            if extension == ".pdf":
 
-            documents.extend(
-                load_pdf(
-                    file_path,
-                    document_type
+                print(f"Loading: {file_path.name}")
+
+                documents.extend(
+                    load_pdf(file_path, document_type)
                 )
-            )
+
+            elif extension == ".txt":
+
+                print(f"Loading: {file_path.name}")
+
+                documents.extend(
+                    load_text(file_path, document_type)
+                )
 
     return documents
