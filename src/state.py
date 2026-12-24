@@ -21,3 +21,7 @@ class ChatState(TypedDict, total=False):
     context: str
 
     answer: str
+
+    rejected: bool
+
+    rejection_reason: str

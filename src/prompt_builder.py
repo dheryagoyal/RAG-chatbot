@@ -27,6 +27,24 @@ Follow these rules:
     NCERT publications.
 14. When using multiple documents, ensure that their content
     is relevant to the question.
+15. Every substantive factual claim must be supported
+    by the supplied reference material.
+
+16. Include a valid source identifier for factual
+    explanations and examples.
+
+17. Do not invent chemical equations, examples,
+    definitions or experimental observations.
+
+18. If only part of the question can be answered,
+    clearly identify the unsupported portion.
+
+19. If the question cannot be answered using the
+    reference material, respond exactly:
+    I don't know.
+
+20. Do not include a separate Sources section.
+    Source references will be formatted by the application.    
 """
 
         user_prompt = f"""

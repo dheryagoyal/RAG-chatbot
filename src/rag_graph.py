@@ -14,34 +14,70 @@ from src.prompt_builder import PromptBuilder
 from src.query_rewriter import QueryRewriter
 from src.memory import MemoryManager
 
+from src.guardrails import Guardrails
+from src.evidence_validator import EvidenceValidator
+from src.grounding_validator import GroundingValidator
+from src.output_handler import OutputHandler
+
+from src.config import FALLBACK_RESPONSE
+
 
 class RAGGraph:
 
     def __init__(self):
 
         self.retriever = Retriever()
-
         self.llm = OllamaLLM()
 
         self.input_handler = InputHandler()
-
         self.context_builder = ContextBuilder()
-
         self.prompt_builder = PromptBuilder()
 
         self.query_rewriter = QueryRewriter(
             self.llm
         )
 
+        self.guardrails = Guardrails()
+
+        self.evidence_validator = EvidenceValidator(
+            self.llm
+        )
+
+        self.grounding_validator = GroundingValidator(
+            self.llm
+        )
+
+        self.output_handler = OutputHandler()
+
         self.memory = MemoryManager()
 
         self.graph = self.build_graph()
 
-    def contextualize(self, state):
+    def validate_input(self, state):
 
         question = self.input_handler.process(
             state["question"]
         )
+
+        safe = self.guardrails.is_safe_input(
+            question
+        )
+
+        return {
+            "question": question,
+            "rejected": not safe,
+            "rejection_reason": (
+                "" if safe else "Unsafe input"
+            ),
+            "answer": "",
+            "context": "",
+            "contextualized_question": "",
+            "retrieved_documents": []
+        }
+
+    def contextualize(self, state):
+
+        question = state["question"]
 
         history = state.get("messages", [])
 
@@ -52,8 +88,16 @@ class RAGGraph:
             )
         )
 
+        safe = self.guardrails.is_safe_input(
+            rewritten_question
+        )
+
         return {
-            "contextualized_question": rewritten_question
+            "contextualized_question": rewritten_question,
+            "rejected": not safe,
+            "rejection_reason": (
+                "" if safe else "Unsafe rewritten query"
+            )
         }
 
     def retrieve(self, state):
@@ -63,6 +107,10 @@ class RAGGraph:
         results = self.retriever.retrieve(
             question,
             top_k=5
+        )
+
+        results = self.guardrails.filter_results(
+            results
         )
 
         teaching_keywords = (
@@ -99,12 +147,20 @@ class RAGGraph:
                     )
                 )
 
+                linked_results = (
+                    self.guardrails.filter_results(
+                        linked_results
+                    )
+                )
+
                 combined = []
                 seen = set()
 
                 for result in linked_results + results:
 
-                    chunk_id = result["metadata"]["chunk_id"]
+                    chunk_id = result["metadata"][
+                        "chunk_id"
+                    ]
 
                     if chunk_id not in seen:
 
@@ -113,20 +169,36 @@ class RAGGraph:
 
                 results = combined[:8]
 
-        context = self.context_builder.build(results)
+        context = self.context_builder.build(
+            results
+        )
 
         return {
             "retrieved_documents": results,
-            "context": context
+            "context": context,
+            "rejected": not bool(results),
+            "rejection_reason": (
+                "" if results
+                else "No relevant documents"
+            )
         }
-    
+
+    def validate_evidence(self, state):
+
+        valid = self.evidence_validator.validate(
+            state["contextualized_question"],
+            state["context"]
+        )
+
+        return {
+            "rejected": not valid,
+            "rejection_reason": (
+                "" if valid
+                else "Insufficient evidence"
+            )
+        }
+
     def generate(self, state):
-
-        if not state["retrieved_documents"]:
-
-            return {
-                "answer": "I don't know."
-            }
 
         messages = self.prompt_builder.build(
             state["contextualized_question"],
@@ -137,10 +209,44 @@ class RAGGraph:
 
         if not response or not response.strip():
 
-            response = "I don't know."
+            response = FALLBACK_RESPONSE
 
         return {
             "answer": response.strip()
+        }
+
+    def validate_answer(self, state):
+
+        valid = self.grounding_validator.validate(
+            state["contextualized_question"],
+            state["answer"],
+            state["context"],
+            state["retrieved_documents"]
+        )
+
+        return {
+            "rejected": not valid,
+            "rejection_reason": (
+                "" if valid
+                else "Unsupported answer"
+            )
+        }
+
+    def reject(self, state):
+
+        return {
+            "answer": FALLBACK_RESPONSE
+        }
+
+    def format_output(self, state):
+
+        answer = self.output_handler.format(
+            state["answer"],
+            state["retrieved_documents"]
+        )
+
+        return {
+            "answer": answer
         }
 
     def update_history(self, state):
@@ -156,9 +262,21 @@ class RAGGraph:
             ]
         }
 
+    def route(self, state):
+
+        if state.get("rejected", False):
+            return "reject"
+
+        return "continue"
+
     def build_graph(self):
 
         workflow = StateGraph(ChatState)
+
+        workflow.add_node(
+            "validate_input",
+            self.validate_input
+        )
 
         workflow.add_node(
             "contextualize",
@@ -171,8 +289,28 @@ class RAGGraph:
         )
 
         workflow.add_node(
+            "validate_evidence",
+            self.validate_evidence
+        )
+
+        workflow.add_node(
             "generate",
             self.generate
+        )
+
+        workflow.add_node(
+            "validate_answer",
+            self.validate_answer
+        )
+
+        workflow.add_node(
+            "reject",
+            self.reject
+        )
+
+        workflow.add_node(
+            "format_output",
+            self.format_output
         )
 
         workflow.add_node(
@@ -182,21 +320,66 @@ class RAGGraph:
 
         workflow.add_edge(
             START,
-            "contextualize"
+            "validate_input"
         )
 
-        workflow.add_edge(
+        workflow.add_conditional_edges(
+            "validate_input",
+            self.route,
+            {
+                "reject": "reject",
+                "continue": "contextualize"
+            }
+        )
+
+        workflow.add_conditional_edges(
             "contextualize",
-            "retrieve"
+            self.route,
+            {
+                "reject": "reject",
+                "continue": "retrieve"
+            }
         )
 
-        workflow.add_edge(
+        workflow.add_conditional_edges(
             "retrieve",
-            "generate"
+            self.route,
+            {
+                "reject": "reject",
+                "continue": "validate_evidence"
+            }
+        )
+
+        workflow.add_conditional_edges(
+            "validate_evidence",
+            self.route,
+            {
+                "reject": "reject",
+                "continue": "generate"
+            }
         )
 
         workflow.add_edge(
             "generate",
+            "validate_answer"
+        )
+
+        workflow.add_conditional_edges(
+            "validate_answer",
+            self.route,
+            {
+                "reject": "reject",
+                "continue": "format_output"
+            }
+        )
+
+        workflow.add_edge(
+            "reject",
+            "update_history"
+        )
+
+        workflow.add_edge(
+            "format_output",
             "update_history"
         )
 
@@ -220,9 +403,7 @@ class RAGGraph:
         )
 
         result = self.graph.invoke(
-            {
-                "question": question
-            },
+            {"question": question},
             config=config
         )
 
