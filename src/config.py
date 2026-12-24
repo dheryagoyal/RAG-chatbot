@@ -27,3 +27,11 @@ FAISS_INDEX_PATH = STORAGE_DIR / "faiss_index"
 METADATA_PATH = STORAGE_DIR / "metadata.json"
 CHECKPOINT_DB_PATH = STORAGE_DIR / "checkpoints.db"
 DOCUMENT_MANIFEST_PATH = DATA_DIR / "document_manifest.json"
+
+MIN_SIMILARITY_SCORE = float(
+    os.getenv("MIN_SIMILARITY_SCORE", "0.30")
+)
+
+MAX_CONTEXT_CHUNKS = 8
+
+FALLBACK_RESPONSE = "I don't know."
