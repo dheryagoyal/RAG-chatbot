@@ -1,0 +1,38 @@
+{
+    "notes/chemical_reactions_and_equations.pdf": {
+        "class": 10,
+        "subject": "Science",
+        "chapter_id": "SCI10_CH01",
+        "chapter_number": 1,
+        "chapter_title": "Chemical Reactions and Equations",
+        "document_type": "notes",
+        "origin": "NCERT"
+    },
+    "lesson_plans/chemical_reactions_lesson_plan.txt": {
+        "class": 10,
+        "subject": "Science",
+        "chapter_id": "SCI10_CH01",
+        "chapter_number": 1,
+        "chapter_title": "Chemical Reactions and Equations",
+        "document_type": "lesson_plan",
+        "origin": "Supplementary"
+    },
+    "notes/acids_bases_and_salts.pdf": {
+        "class": 10,
+        "subject": "Science",
+        "chapter_id": "SCI10_CH02",
+        "chapter_number": 2,
+        "chapter_title": "Acids, Bases and Salts",
+        "document_type": "notes",
+        "origin": "NCERT"
+    },
+    "lesson_plans/acids_bases_lesson_plan.txt": {
+        "class": 10,
+        "subject": "Science",
+        "chapter_id": "SCI10_CH02",
+        "chapter_number": 2,
+        "chapter_title": "Acids, Bases and Salts",
+        "document_type": "lesson_plan",
+        "origin": "Supplementary"
+    }
+}

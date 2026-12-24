@@ -1,0 +1,132 @@
+SUPPLEMENTARY LESSON PLAN
+
+Class: 10
+Subject: Science
+Chapter: Acids, Bases and Salts
+Chapter ID: SCI10_CH02
+Document Type: Lesson Plan
+Status: Supplementary teaching material, not an official NCERT lesson plan.
+Suggested Duration: 6 periods of 45 minutes each.
+
+1. LEARNING OBJECTIVES
+
+Students should be able to:
+- Identify acids, bases and salts.
+- Explain the function of indicators.
+- Describe reactions involving acids and bases.
+- Explain neutralisation reactions.
+- Understand the pH scale.
+- Explain the importance of pH in everyday life.
+- Identify common salts and their applications.
+- Understand the concept of water of crystallisation.
+
+2. PREREQUISITE KNOWLEDGE
+
+- Elements and compounds.
+- Chemical reactions and equations.
+- Chemical formulae.
+- Basic understanding of ions.
+- Properties of common substances.
+
+3. TEACHING SEQUENCE
+
+Period 1: Introduction to acids and bases
+- Discuss familiar acidic and basic substances.
+- Introduce natural and synthetic indicators.
+- Explain litmus colour changes.
+- Introduce olfactory indicators.
+
+Period 2: Chemical properties
+- Discuss reactions of acids with metals.
+- Discuss reactions with carbonates and bicarbonates.
+- Explain neutralisation.
+- Discuss reactions involving metal oxides.
+
+Period 3: Acids and bases in water
+- Explain the role of hydrogen and hydroxide ions.
+- Discuss electrical conductivity of solutions.
+- Explain the importance of water.
+- Introduce safe dilution practices.
+
+Period 4: Understanding pH
+- Introduce the pH scale.
+- Explain acidic, neutral and basic solutions.
+- Discuss the relationship between pH and acidity.
+- Explain the importance of pH in digestion,
+  tooth decay and soil conditions.
+
+Period 5: Salts and their applications
+- Explain salt formation.
+- Introduce common salt.
+- Discuss sodium hydroxide, bleaching powder,
+  baking soda and washing soda.
+- Explain their common applications.
+
+Period 6: Water of crystallisation and revision
+- Introduce water of crystallisation.
+- Discuss plaster of Paris and gypsum.
+- Revise major concepts.
+- Conduct a short assessment.
+
+4. CLASSROOM ACTIVITIES
+
+Activity 1: Indicator observation
+Under teacher supervision, use suitable indicators
+to classify safe household solutions.
+
+Activity 2: pH classification
+Compare the pH of teacher-approved samples using
+pH paper and classify them as acidic, neutral or basic.
+
+Activity 3: Neutralisation demonstration
+Observe a teacher-supervised neutralisation demonstration.
+Identify the reactants and products.
+
+Activity 4: Everyday applications
+Discuss the role of pH in dental health, agriculture
+and digestion.
+
+5. COMMON MISCONCEPTIONS
+
+- All acids are equally strong.
+  Correction: Acids differ in their degree of ionisation.
+
+- Strong and concentrated mean the same thing.
+  Correction: Strength and concentration are
+  different properties.
+
+- All salts produce neutral solutions.
+  Correction: Salt solutions may be acidic,
+  basic or neutral.
+
+- Higher pH means greater acidity.
+  Correction: Lower pH indicates greater acidity
+  under comparable conditions.
+
+- Substances should be tasted to identify acids.
+  Correction: Never taste laboratory substances.
+  Use appropriate indicators instead.
+
+6. ASSESSMENT QUESTIONS
+
+- What is an acid?
+- What is a base?
+- What are indicators?
+- Explain neutralisation with an example.
+- What is the pH scale?
+- Why is pH important in everyday life?
+- What are the uses of baking soda and washing soda?
+- Explain water of crystallisation.
+
+7. EXPECTED LEARNING OUTCOMES
+
+Students can classify acidic and basic substances,
+explain their chemical properties, interpret pH,
+describe neutralisation and explain common salt applications.
+
+8. TEACHING AND SAFETY NOTES
+
+Use the corresponding NCERT textbook as the primary
+source for scientific facts and chemical equations.
+Never taste laboratory chemicals.
+All chemical demonstrations must be teacher-supervised.

@@ -58,20 +58,68 @@ class RAGGraph:
 
     def retrieve(self, state):
 
+        question = state["contextualized_question"]
+
         results = self.retriever.retrieve(
-            state["contextualized_question"],
+            question,
             top_k=5
         )
 
-        context = self.context_builder.build(
-            results
+        teaching_keywords = (
+            "lesson plan",
+            "learning objective",
+            "learning outcome",
+            "classroom",
+            "teaching",
+            "teach",
+            "assessment",
+            "misconception",
+            "prerequisite"
         )
+
+        teaching_query = any(
+            keyword in question.lower()
+            for keyword in teaching_keywords
+        )
+
+        if results and teaching_query:
+
+            chapter_id = results[0]["metadata"].get(
+                "chapter_id"
+            )
+
+            if chapter_id:
+
+                linked_results = (
+                    self.retriever.retrieve_linked(
+                        question,
+                        chapter_id=chapter_id,
+                        document_type="lesson_plan",
+                        top_k=3
+                    )
+                )
+
+                combined = []
+                seen = set()
+
+                for result in linked_results + results:
+
+                    chunk_id = result["metadata"]["chunk_id"]
+
+                    if chunk_id not in seen:
+
+                        combined.append(result)
+                        seen.add(chunk_id)
+
+                results = combined[:8]
+
+        context = self.context_builder.build(results)
 
         return {
             "retrieved_documents": results,
             "context": context
         }
-
+    
     def generate(self, state):
 
         if not state["retrieved_documents"]:

@@ -236,7 +236,6 @@ __pycache__/
 storage/
 
 # Local educational documents
-data/lesson_plans/
 data/notes/
 
 # Testing cache
