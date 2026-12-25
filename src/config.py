@@ -35,3 +35,17 @@ MIN_SIMILARITY_SCORE = float(
 MAX_CONTEXT_CHUNKS = 8
 
 FALLBACK_RESPONSE = "I don't know."
+
+SKILLS_DIR = BASE_DIR / "skills"
+
+EDUCATIONAL_SKILL_DIR = (
+    SKILLS_DIR / "educational_response"
+)
+
+TONE_SKILL_PATH = (
+    EDUCATIONAL_SKILL_DIR / "SKILL.md"
+)
+
+TONE_RULES_PATH = (
+    EDUCATIONAL_SKILL_DIR / "rules.json"
+)
