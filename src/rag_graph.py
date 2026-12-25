@@ -4,7 +4,7 @@ from langchain_core.messages import (
     HumanMessage,
     AIMessage
 )
-
+from src.tone_engine import ToneEngine
 from src.state import ChatState
 from src.retriever import Retriever
 from src.llm import OllamaLLM
@@ -50,7 +50,7 @@ class RAGGraph:
         self.output_handler = OutputHandler()
 
         self.memory = MemoryManager()
-
+        self.tone_engine = ToneEngine()
         self.graph = self.build_graph()
 
     def validate_input(self, state):
@@ -203,6 +203,16 @@ class RAGGraph:
         messages = self.prompt_builder.build(
             state["contextualized_question"],
             state["context"]
+        )
+
+        tone_instructions = (
+            self.tone_engine.build_instructions(
+                state["question"]
+            )
+        )
+
+        messages[0]["content"] += (
+            "\n\n" + tone_instructions
         )
 
         response = self.llm.generate(messages)
