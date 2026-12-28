@@ -63,7 +63,6 @@ def test_default_style():
         "Explain oxidation."
     ) == "default"
 
-
 def test_grounding_priority():
 
     engine = ToneEngine()
@@ -77,3 +76,5 @@ def test_grounding_priority():
     assert "I don't know." in instructions
 
     assert "source citations" in instructions
+
+    assert "[S1]" in instructions
