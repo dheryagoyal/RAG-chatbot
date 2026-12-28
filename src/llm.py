@@ -13,7 +13,7 @@ class OllamaLLM:
             model=self.model,
             messages=messages,
             options={
-                "temperature": 0.2
+                "temperature": 0.0
             }
         )
 

@@ -1,10 +1,6 @@
 from langgraph.graph import StateGraph, START, END
+from langchain_core.messages import HumanMessage, AIMessage
 
-from langchain_core.messages import (
-    HumanMessage,
-    AIMessage
-)
-from src.tone_engine import ToneEngine
 from src.state import ChatState
 from src.retriever import Retriever
 from src.llm import OllamaLLM
@@ -13,12 +9,11 @@ from src.context_builder import ContextBuilder
 from src.prompt_builder import PromptBuilder
 from src.query_rewriter import QueryRewriter
 from src.memory import MemoryManager
-
 from src.guardrails import Guardrails
 from src.evidence_validator import EvidenceValidator
 from src.grounding_validator import GroundingValidator
 from src.output_handler import OutputHandler
-
+from src.tone_engine import ToneEngine
 from src.config import FALLBACK_RESPONSE
 
 
@@ -33,10 +28,7 @@ class RAGGraph:
         self.context_builder = ContextBuilder()
         self.prompt_builder = PromptBuilder()
 
-        self.query_rewriter = QueryRewriter(
-            self.llm
-        )
-
+        self.query_rewriter = QueryRewriter(self.llm)
         self.guardrails = Guardrails()
 
         self.evidence_validator = EvidenceValidator(
@@ -48,10 +40,12 @@ class RAGGraph:
         )
 
         self.output_handler = OutputHandler()
-
-        self.memory = MemoryManager()
         self.tone_engine = ToneEngine()
+        self.memory = MemoryManager()
+
         self.graph = self.build_graph()
+
+    # Input validation
 
     def validate_input(self, state):
 
@@ -59,9 +53,7 @@ class RAGGraph:
             state["question"]
         )
 
-        safe = self.guardrails.is_safe_input(
-            question
-        )
+        safe = self.guardrails.is_safe_input(question)
 
         return {
             "question": question,
@@ -75,17 +67,17 @@ class RAGGraph:
             "retrieved_documents": []
         }
 
+    # Conversation contextualization
+
     def contextualize(self, state):
 
         question = state["question"]
 
         history = state.get("messages", [])
 
-        rewritten_question = (
-            self.query_rewriter.rewrite(
-                question,
-                history
-            )
+        rewritten_question = self.query_rewriter.rewrite(
+            question,
+            history
         )
 
         safe = self.guardrails.is_safe_input(
@@ -99,6 +91,8 @@ class RAGGraph:
                 "" if safe else "Unsafe rewritten query"
             )
         }
+
+    # Document retrieval and linking
 
     def retrieve(self, state):
 
@@ -169,8 +163,19 @@ class RAGGraph:
 
                 results = combined[:8]
 
-        context = self.context_builder.build(
-            results
+        context = self.context_builder.build(results)
+        print("[DEBUG] Rewritten question:", question, flush=True)
+        print("[DEBUG] Teaching query:", teaching_query, flush=True)
+
+        for result in results:
+            print("[DEBUG] Retrieved document:", result["metadata"], flush=True)
+
+        print("[DEBUG] Retrieved context:", context, flush=True)
+
+        print(
+            "[DEBUG] Retrieved chunks:",
+            len(results),
+            flush=True
         )
 
         return {
@@ -182,6 +187,8 @@ class RAGGraph:
                 else "No relevant documents"
             )
         }
+
+    # Evidence validation
 
     def validate_evidence(self, state):
 
@@ -197,6 +204,8 @@ class RAGGraph:
                 else "Insufficient evidence"
             )
         }
+
+    # Answer generation
 
     def generate(self, state):
 
@@ -217,13 +226,25 @@ class RAGGraph:
 
         response = self.llm.generate(messages)
 
-        if not response or not response.strip():
-
+        if not isinstance(response, str):
             response = FALLBACK_RESPONSE
 
+        if not response.strip():
+            response = FALLBACK_RESPONSE
+
+        response = response.strip()
+
+        print(
+            "[DEBUG] Generated answer:",
+            repr(response),
+            flush=True
+        )
+
         return {
-            "answer": response.strip()
+            "answer": response
         }
+
+    # Factual grounding validation
 
     def validate_answer(self, state):
 
@@ -234,6 +255,12 @@ class RAGGraph:
             state["retrieved_documents"]
         )
 
+        print(
+            "[DEBUG] Grounding validation:",
+            valid,
+            flush=True
+        )
+
         return {
             "rejected": not valid,
             "rejection_reason": (
@@ -242,11 +269,21 @@ class RAGGraph:
             )
         }
 
+    # Rejected response
+
     def reject(self, state):
+
+        print(
+            "[DEBUG] Rejection reason:",
+            state.get("rejection_reason"),
+            flush=True
+        )
 
         return {
             "answer": FALLBACK_RESPONSE
         }
+
+    # Final output formatting
 
     def format_output(self, state):
 
@@ -258,6 +295,8 @@ class RAGGraph:
         return {
             "answer": answer
         }
+
+    # Persistent conversation history
 
     def update_history(self, state):
 
@@ -272,12 +311,16 @@ class RAGGraph:
             ]
         }
 
+    # Conditional routing
+
     def route(self, state):
 
         if state.get("rejected", False):
             return "reject"
 
         return "continue"
+
+    # LangGraph construction
 
     def build_graph(self):
 
@@ -402,6 +445,8 @@ class RAGGraph:
             checkpointer=self.memory.get_checkpointer()
         )
 
+    # Public chatbot interface
+
     def answer(self, question, thread_id):
 
         question = self.input_handler.process(
@@ -413,11 +458,15 @@ class RAGGraph:
         )
 
         result = self.graph.invoke(
-            {"question": question},
+            {
+                "question": question
+            },
             config=config
         )
 
         return result["answer"]
+
+    # Retrieve conversation history
 
     def get_history(self, thread_id):
 
@@ -433,6 +482,8 @@ class RAGGraph:
             "messages",
             []
         )
+
+    # Close database connection
 
     def close(self):
 

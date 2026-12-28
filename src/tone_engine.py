@@ -69,7 +69,6 @@ class ToneEngine:
             return "definition"
 
         return "default"
-
     def build_instructions(self, question):
 
         style = self.detect_style(question)
@@ -78,62 +77,21 @@ class ToneEngine:
             "response_styles"
         ][style]
 
-        formatting = self.rules["formatting"]
-
-        formatting_instructions = []
-
-        if not formatting["allow_emojis"]:
-            formatting_instructions.append(
-                "Do not use decorative emojis."
-            )
-
-        if not formatting["allow_slang"]:
-            formatting_instructions.append(
-                "Avoid slang."
-            )
-
-        if not formatting["allow_unnecessary_greetings"]:
-            formatting_instructions.append(
-                "Avoid unnecessary greetings."
-            )
-
-        if formatting["preserve_citations"]:
-            formatting_instructions.append(
-                "Preserve valid source citations."
-            )
-
-        if formatting["preserve_scientific_notation"]:
-            formatting_instructions.append(
-                "Preserve scientific notation."
-            )
-
-        formatting_text = "\n".join(
-            formatting_instructions
-        )
-
         return f"""
-EDUCATIONAL RESPONSE SKILL:
-
-{self.skill}
-
-PERSONALITY:
-{self.rules["personality"]}
-
-TONE:
-{self.rules["tone"]}
-
-LANGUAGE:
-{self.rules["language"]}
-
 RESPONSE STYLE:
-{style_instruction}
 
-FORMATTING:
-{formatting_text}
+- Be clear, professional and educational.
+- Use language suitable for Class 10 students.
+- Avoid slang, emojis and unnecessary greetings.
+- {style_instruction}
+- Use plain text for chemical equations.
+- Avoid unnecessary repetition.
 
-IMPORTANT:
-These style instructions must never override
-evidence requirements, grounding rules,
-source citation requirements or the exact
-fallback response.
+Accuracy and grounding rules take priority
+over response style.
+
+If the reference material cannot answer the
+question, respond exactly:
+
+I don't know.
 """
