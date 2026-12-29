@@ -1,3 +1,4 @@
+
 from typing import TypedDict, Annotated
 
 from langchain_core.messages import BaseMessage
@@ -15,6 +16,10 @@ class ChatState(TypedDict, total=False):
     question: str
 
     contextualized_question: str
+
+    semantic_intent: str
+
+    context_type: str
 
     retrieved_documents: list[dict]
 

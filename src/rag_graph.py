@@ -8,6 +8,7 @@ from src.input_handler import InputHandler
 from src.context_builder import ContextBuilder
 from src.prompt_builder import PromptBuilder
 from src.query_rewriter import QueryRewriter
+from src.semantic_engine import SemanticEngine
 from src.memory import MemoryManager
 from src.guardrails import Guardrails
 from src.evidence_validator import EvidenceValidator
@@ -29,6 +30,7 @@ class RAGGraph:
         self.prompt_builder = PromptBuilder()
 
         self.query_rewriter = QueryRewriter(self.llm)
+        self.semantic_engine = SemanticEngine(self.llm)        
         self.guardrails = Guardrails()
 
         self.evidence_validator = EvidenceValidator(
@@ -64,6 +66,8 @@ class RAGGraph:
             "answer": "",
             "context": "",
             "contextualized_question": "",
+            "semantic_intent": "general",
+            "context_type": "standalone",
             "retrieved_documents": []
         }
 
@@ -75,23 +79,84 @@ class RAGGraph:
 
         history = state.get("messages", [])
 
-        rewritten_question = self.query_rewriter.rewrite(
-            question,
-            history
-        )
+        try:
+
+            analysis = self.semantic_engine.analyze(
+                question,
+                history
+            )
+
+        except Exception as error:
+
+            print(
+                "[DEBUG] Semantic analysis failed:",
+                str(error),
+                flush=True
+            )
+
+            analysis = {
+                "intent": "general",
+                "context_type": "standalone",
+                "rewritten_question":
+                    self.query_rewriter.rewrite(
+                        question,
+                        history
+                    )
+            }
+
+        intent = analysis["intent"]
+
+        context_type = analysis["context_type"]
+
+        rewritten_question = analysis[
+            "rewritten_question"
+        ]
+
+        if (
+            intent == "general"
+            and context_type == "standalone"
+            and rewritten_question == question
+            and history
+        ):
+
+            rewritten_question = (
+                self.query_rewriter.rewrite(
+                    question,
+                    history
+                )
+            )
 
         safe = self.guardrails.is_safe_input(
             rewritten_question
         )
 
+        print(
+            "[DEBUG] Semantic intent:",
+            intent,
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Context type:",
+            context_type,
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Semantic query:",
+            rewritten_question,
+            flush=True
+        )
+
         return {
             "contextualized_question": rewritten_question,
+            "semantic_intent": intent,
+            "context_type": context_type,
             "rejected": not safe,
             "rejection_reason": (
                 "" if safe else "Unsafe rewritten query"
             )
         }
-
     # Document retrieval and linking
 
     def retrieve(self, state):
@@ -118,12 +183,21 @@ class RAGGraph:
             "misconception",
             "prerequisite"
         )
-
-        teaching_query = any(
-            keyword in question.lower()
-            for keyword in teaching_keywords
+        semantic_intent = state.get(
+            "semantic_intent",
+            "general"
         )
 
+        teaching_query = (
+            semantic_intent in {
+                "lesson_plan",
+                "assessment"
+            }
+            or any(
+                keyword in question.lower()
+                for keyword in teaching_keywords
+            )
+        )
         if results and teaching_query:
 
             chapter_id = results[0]["metadata"].get(
@@ -213,13 +287,15 @@ class RAGGraph:
             state["contextualized_question"],
             state["context"]
         )
-
         tone_instructions = (
             self.tone_engine.build_instructions(
-                state["question"]
+                state["question"],
+                semantic_intent=state.get(
+                    "semantic_intent",
+                    "general"
+                )
             )
         )
-
         messages[0]["content"] += (
             "\n\n" + tone_instructions
         )
