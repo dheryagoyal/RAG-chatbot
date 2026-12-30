@@ -21,6 +21,16 @@ class ChatState(TypedDict, total=False):
 
     context_type: str
 
+    emotion: str
+
+    sentiment: str
+
+    emotion_intensity: str
+
+    sentiment_score: float
+
+    detected_emotions: list[str]
+
     retrieved_documents: list[dict]
 
     context: str
