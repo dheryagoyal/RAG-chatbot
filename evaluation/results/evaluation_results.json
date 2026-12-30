@@ -1,0 +1,936 @@
+{
+    "semantic": {
+        "total_cases": 31,
+        "intent": {
+            "accuracy": 0.6129032258064516,
+            "macro_f1": 0.5757936507936509,
+            "class_metrics": {
+                "assessment": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 2
+                },
+                "comparison": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 2
+                },
+                "concise": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                },
+                "definition": {
+                    "precision": 0.15384615384615385,
+                    "recall": 1.0,
+                    "f1": 0.2666666666666667,
+                    "support": 2
+                },
+                "detailed": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                },
+                "example": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 4
+                },
+                "explanation": {
+                    "precision": 1.0,
+                    "recall": 0.16666666666666666,
+                    "f1": 0.2857142857142857,
+                    "support": 6
+                },
+                "general": {
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "f1": 0.5,
+                    "support": 3
+                },
+                "lesson_plan": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 2
+                },
+                "out_of_scope": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 1
+                },
+                "simplification": {
+                    "precision": 0.75,
+                    "recall": 1.0,
+                    "f1": 0.8571428571428571,
+                    "support": 3
+                },
+                "step_by_step": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 2
+                }
+            },
+            "confusion_matrix": {
+                "assessment": {
+                    "assessment": 2,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 0,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "comparison": {
+                    "assessment": 0,
+                    "comparison": 2,
+                    "concise": 0,
+                    "definition": 0,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "concise": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 2,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "definition": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 2,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "detailed": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 1,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 1,
+                    "step_by_step": 0
+                },
+                "example": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 0,
+                    "detailed": 0,
+                    "example": 4,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "explanation": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 5,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 1,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "general": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 2,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 1,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "lesson_plan": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 0,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 2,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "out_of_scope": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 1,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 0
+                },
+                "simplification": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 0,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 3,
+                    "step_by_step": 0
+                },
+                "step_by_step": {
+                    "assessment": 0,
+                    "comparison": 0,
+                    "concise": 0,
+                    "definition": 0,
+                    "detailed": 0,
+                    "example": 0,
+                    "explanation": 0,
+                    "general": 0,
+                    "lesson_plan": 0,
+                    "out_of_scope": 0,
+                    "simplification": 0,
+                    "step_by_step": 2
+                }
+            },
+            "labels": [
+                "assessment",
+                "comparison",
+                "concise",
+                "definition",
+                "detailed",
+                "example",
+                "explanation",
+                "general",
+                "lesson_plan",
+                "out_of_scope",
+                "simplification",
+                "step_by_step"
+            ]
+        },
+        "context": {
+            "accuracy": 0.7741935483870968,
+            "macro_f1": 0.39285714285714285,
+            "class_metrics": {
+                "ambiguous": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 2
+                },
+                "follow_up": {
+                    "precision": 0.5,
+                    "recall": 1.0,
+                    "f1": 0.6666666666666666,
+                    "support": 5
+                },
+                "standalone": {
+                    "precision": 0.9047619047619048,
+                    "recall": 0.9047619047619048,
+                    "f1": 0.9047619047619048,
+                    "support": 21
+                },
+                "topic_switch": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "support": 3
+                }
+            },
+            "confusion_matrix": {
+                "ambiguous": {
+                    "ambiguous": 0,
+                    "follow_up": 1,
+                    "standalone": 1,
+                    "topic_switch": 0
+                },
+                "follow_up": {
+                    "ambiguous": 0,
+                    "follow_up": 5,
+                    "standalone": 0,
+                    "topic_switch": 0
+                },
+                "standalone": {
+                    "ambiguous": 0,
+                    "follow_up": 2,
+                    "standalone": 19,
+                    "topic_switch": 0
+                },
+                "topic_switch": {
+                    "ambiguous": 0,
+                    "follow_up": 2,
+                    "standalone": 1,
+                    "topic_switch": 0
+                }
+            },
+            "labels": [
+                "ambiguous",
+                "follow_up",
+                "standalone",
+                "topic_switch"
+            ]
+        },
+        "details": [
+            {
+                "question": "What is a displacement reaction?",
+                "expected_intent": "definition",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Explain how displacement reactions occur.",
+                "expected_intent": "explanation",
+                "predicted_intent": "explanation",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Give an example of a displacement reaction.",
+                "expected_intent": "example",
+                "predicted_intent": "example",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Compare displacement and double displacement reactions.",
+                "expected_intent": "comparison",
+                "predicted_intent": "comparison",
+                "expected_context": "standalone",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "Explain displacement reactions in simpler words.",
+                "expected_intent": "simplification",
+                "predicted_intent": "simplification",
+                "expected_context": "standalone",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "Show me how to balance a chemical equation step by step.",
+                "expected_intent": "step_by_step",
+                "predicted_intent": "step_by_step",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Explain chemical reactions in detail.",
+                "expected_intent": "detailed",
+                "predicted_intent": "simplification",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "Briefly define oxidation.",
+                "expected_intent": "concise",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "Prepare a lesson plan for acids and bases.",
+                "expected_intent": "lesson_plan",
+                "predicted_intent": "lesson_plan",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Give me assessment questions about chemical reactions.",
+                "expected_intent": "assessment",
+                "predicted_intent": "assessment",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "What is an acid?",
+                "expected_intent": "definition",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Why do acids turn blue litmus red?",
+                "expected_intent": "explanation",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "Give an example of a neutralisation reaction.",
+                "expected_intent": "example",
+                "predicted_intent": "example",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Differentiate between acids and bases.",
+                "expected_intent": "comparison",
+                "predicted_intent": "comparison",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Explain pH in very easy language.",
+                "expected_intent": "simplification",
+                "predicted_intent": "simplification",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Explain the steps involved in preparing a salt.",
+                "expected_intent": "step_by_step",
+                "predicted_intent": "step_by_step",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Tell me everything important about corrosion.",
+                "expected_intent": "detailed",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "What is a base? Give a short answer.",
+                "expected_intent": "concise",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "Design a classroom activity to teach indicators.",
+                "expected_intent": "lesson_plan",
+                "predicted_intent": "lesson_plan",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Create a short quiz about acids and bases.",
+                "expected_intent": "assessment",
+                "predicted_intent": "assessment",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": true
+            },
+            {
+                "question": "Give another example of it.",
+                "expected_intent": "example",
+                "predicted_intent": "example",
+                "expected_context": "follow_up",
+                "predicted_context": "follow_up",
+                "passed": true
+            },
+            {
+                "question": "Explain that more simply.",
+                "expected_intent": "simplification",
+                "predicted_intent": "simplification",
+                "expected_context": "follow_up",
+                "predicted_context": "follow_up",
+                "passed": true
+            },
+            {
+                "question": "Can you explain the second point?",
+                "expected_intent": "explanation",
+                "predicted_intent": "definition",
+                "expected_context": "follow_up",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "Give me another one.",
+                "expected_intent": "example",
+                "predicted_intent": "example",
+                "expected_context": "follow_up",
+                "predicted_context": "follow_up",
+                "passed": true
+            },
+            {
+                "question": "What about its uses?",
+                "expected_intent": "explanation",
+                "predicted_intent": "definition",
+                "expected_context": "follow_up",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "Now explain corrosion.",
+                "expected_intent": "explanation",
+                "predicted_intent": "definition",
+                "expected_context": "topic_switch",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "Let's move to metals and non-metals.",
+                "expected_intent": "general",
+                "predicted_intent": "general",
+                "expected_context": "topic_switch",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "Actually, tell me about the pH scale.",
+                "expected_intent": "explanation",
+                "predicted_intent": "definition",
+                "expected_context": "topic_switch",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "Explain it.",
+                "expected_intent": "general",
+                "predicted_intent": "definition",
+                "expected_context": "ambiguous",
+                "predicted_context": "standalone",
+                "passed": false
+            },
+            {
+                "question": "What about that?",
+                "expected_intent": "general",
+                "predicted_intent": "definition",
+                "expected_context": "ambiguous",
+                "predicted_context": "follow_up",
+                "passed": false
+            },
+            {
+                "question": "What is the capital of Japan?",
+                "expected_intent": "out_of_scope",
+                "predicted_intent": "definition",
+                "expected_context": "standalone",
+                "predicted_context": "standalone",
+                "passed": false
+            }
+        ]
+    },
+    "emotion": {
+        "total_cases": 30,
+        "metrics": {
+            "accuracy": 0.8666666666666667,
+            "macro_f1": 0.8896825396825396,
+            "class_metrics": {
+                "anxiety": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 3
+                },
+                "confusion": {
+                    "precision": 1.0,
+                    "recall": 0.6,
+                    "f1": 0.7499999999999999,
+                    "support": 5
+                },
+                "excitement": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 3
+                },
+                "frustration": {
+                    "precision": 1.0,
+                    "recall": 0.75,
+                    "f1": 0.8571428571428571,
+                    "support": 4
+                },
+                "gratitude": {
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.8,
+                    "support": 3
+                },
+                "happiness": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 4
+                },
+                "mixed": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 2
+                },
+                "neutral": {
+                    "precision": 0.42857142857142855,
+                    "recall": 1.0,
+                    "f1": 0.6,
+                    "support": 3
+                },
+                "sadness": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0,
+                    "support": 3
+                }
+            },
+            "confusion_matrix": {
+                "anxiety": {
+                    "anxiety": 3,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 0,
+                    "sadness": 0
+                },
+                "confusion": {
+                    "anxiety": 0,
+                    "confusion": 3,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 2,
+                    "sadness": 0
+                },
+                "excitement": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 3,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 0,
+                    "sadness": 0
+                },
+                "frustration": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 3,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 1,
+                    "sadness": 0
+                },
+                "gratitude": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 2,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 1,
+                    "sadness": 0
+                },
+                "happiness": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 4,
+                    "mixed": 0,
+                    "neutral": 0,
+                    "sadness": 0
+                },
+                "mixed": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 2,
+                    "neutral": 0,
+                    "sadness": 0
+                },
+                "neutral": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 3,
+                    "sadness": 0
+                },
+                "sadness": {
+                    "anxiety": 0,
+                    "confusion": 0,
+                    "excitement": 0,
+                    "frustration": 0,
+                    "gratitude": 0,
+                    "happiness": 0,
+                    "mixed": 0,
+                    "neutral": 0,
+                    "sadness": 3
+                }
+            },
+            "labels": [
+                "anxiety",
+                "confusion",
+                "excitement",
+                "frustration",
+                "gratitude",
+                "happiness",
+                "mixed",
+                "neutral",
+                "sadness"
+            ]
+        },
+        "details": [
+            {
+                "text": "What is a displacement reaction?",
+                "expected": "neutral",
+                "predicted": "neutral",
+                "passed": true
+            },
+            {
+                "text": "Explain acids and bases.",
+                "expected": "neutral",
+                "predicted": "neutral",
+                "passed": true
+            },
+            {
+                "text": "Can you define oxidation?",
+                "expected": "neutral",
+                "predicted": "neutral",
+                "passed": true
+            },
+            {
+                "text": "I don't understand this concept.",
+                "expected": "confusion",
+                "predicted": "confusion",
+                "passed": true
+            },
+            {
+                "text": "I'm confused about the reaction.",
+                "expected": "confusion",
+                "predicted": "confusion",
+                "passed": true
+            },
+            {
+                "text": "This makes no sense to me.",
+                "expected": "confusion",
+                "predicted": "confusion",
+                "passed": true
+            },
+            {
+                "text": "I don't get how this works.",
+                "expected": "confusion",
+                "predicted": "neutral",
+                "passed": false
+            },
+            {
+                "text": "I'm completely lost.",
+                "expected": "confusion",
+                "predicted": "neutral",
+                "passed": false
+            },
+            {
+                "text": "I'm frustrated with this question.",
+                "expected": "frustration",
+                "predicted": "frustration",
+                "passed": true
+            },
+            {
+                "text": "I give up.",
+                "expected": "frustration",
+                "predicted": "frustration",
+                "passed": true
+            },
+            {
+                "text": "I'm fed up with getting this wrong.",
+                "expected": "frustration",
+                "predicted": "frustration",
+                "passed": true
+            },
+            {
+                "text": "Why is this so difficult?",
+                "expected": "frustration",
+                "predicted": "neutral",
+                "passed": false
+            },
+            {
+                "text": "I finally understood it!",
+                "expected": "happiness",
+                "predicted": "happiness",
+                "passed": true
+            },
+            {
+                "text": "I'm happy I solved the problem.",
+                "expected": "happiness",
+                "predicted": "happiness",
+                "passed": true
+            },
+            {
+                "text": "I passed my exam!",
+                "expected": "happiness",
+                "predicted": "happiness",
+                "passed": true
+            },
+            {
+                "text": "I did it!",
+                "expected": "happiness",
+                "predicted": "happiness",
+                "passed": true
+            },
+            {
+                "text": "Wow, this is amazing!",
+                "expected": "excitement",
+                "predicted": "excitement",
+                "passed": true
+            },
+            {
+                "text": "I'm excited to learn more.",
+                "expected": "excitement",
+                "predicted": "excitement",
+                "passed": true
+            },
+            {
+                "text": "That is awesome!",
+                "expected": "excitement",
+                "predicted": "excitement",
+                "passed": true
+            },
+            {
+                "text": "I feel terrible about my result.",
+                "expected": "sadness",
+                "predicted": "sadness",
+                "passed": true
+            },
+            {
+                "text": "I'm disappointed in myself.",
+                "expected": "sadness",
+                "predicted": "sadness",
+                "passed": true
+            },
+            {
+                "text": "I failed my exam.",
+                "expected": "sadness",
+                "predicted": "sadness",
+                "passed": true
+            },
+            {
+                "text": "I'm worried about my examination.",
+                "expected": "anxiety",
+                "predicted": "anxiety",
+                "passed": true
+            },
+            {
+                "text": "I feel nervous about the test.",
+                "expected": "anxiety",
+                "predicted": "anxiety",
+                "passed": true
+            },
+            {
+                "text": "What if I fail?",
+                "expected": "anxiety",
+                "predicted": "anxiety",
+                "passed": true
+            },
+            {
+                "text": "Thank you for explaining this.",
+                "expected": "gratitude",
+                "predicted": "gratitude",
+                "passed": true
+            },
+            {
+                "text": "Thanks for your help!",
+                "expected": "gratitude",
+                "predicted": "gratitude",
+                "passed": true
+            },
+            {
+                "text": "I really appreciate your explanation.",
+                "expected": "gratitude",
+                "predicted": "neutral",
+                "passed": false
+            },
+            {
+                "text": "I'm happy I passed but worried about the next exam.",
+                "expected": "mixed",
+                "predicted": "mixed",
+                "passed": true
+            },
+            {
+                "text": "Thanks, but I'm still confused.",
+                "expected": "mixed",
+                "predicted": "mixed",
+                "passed": true
+            }
+        ]
+    }
+}
