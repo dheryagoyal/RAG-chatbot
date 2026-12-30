@@ -1,3 +1,4 @@
+
 from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import HumanMessage, AIMessage
 
@@ -8,6 +9,9 @@ from src.input_handler import InputHandler
 from src.context_builder import ContextBuilder
 from src.prompt_builder import PromptBuilder
 from src.query_rewriter import QueryRewriter
+from src.semantic_engine import SemanticEngine
+from src.emotion_engine import EmotionEngine
+from src.emoji_engine import EmojiEngine
 from src.memory import MemoryManager
 from src.guardrails import Guardrails
 from src.evidence_validator import EvidenceValidator
@@ -29,6 +33,11 @@ class RAGGraph:
         self.prompt_builder = PromptBuilder()
 
         self.query_rewriter = QueryRewriter(self.llm)
+        self.semantic_engine = SemanticEngine(self.llm)
+
+        self.emotion_engine = EmotionEngine()
+        self.emoji_engine = EmojiEngine()
+
         self.guardrails = Guardrails()
 
         self.evidence_validator = EvidenceValidator(
@@ -57,17 +66,30 @@ class RAGGraph:
 
         return {
             "question": question,
+
             "rejected": not safe,
+
             "rejection_reason": (
                 "" if safe else "Unsafe input"
             ),
+
             "answer": "",
             "context": "",
             "contextualized_question": "",
+
+            "semantic_intent": "general",
+            "context_type": "standalone",
+
+            "emotion": "neutral",
+            "sentiment": "neutral",
+            "emotion_intensity": "low",
+            "sentiment_score": 0.0,
+            "detected_emotions": [],
+
             "retrieved_documents": []
         }
 
-    # Conversation contextualization
+    # Semantic and emotional understanding
 
     def contextualize(self, state):
 
@@ -75,18 +97,136 @@ class RAGGraph:
 
         history = state.get("messages", [])
 
-        rewritten_question = self.query_rewriter.rewrite(
-            question,
-            history
+        try:
+
+            analysis = self.semantic_engine.analyze(
+                question,
+                history
+            )
+
+        except Exception as error:
+
+            print(
+                "[DEBUG] Semantic analysis failed:",
+                str(error),
+                flush=True
+            )
+
+            analysis = {
+                "intent": "general",
+                "context_type": "standalone",
+                "rewritten_question": question
+            }
+
+        intent = analysis["intent"]
+
+        context_type = analysis["context_type"]
+
+        rewritten_question = analysis[
+            "rewritten_question"
+        ]
+
+        if (
+            intent == "general"
+            and context_type == "standalone"
+            and rewritten_question == question
+            and history
+        ):
+
+            try:
+
+                rewritten_question = (
+                    self.query_rewriter.rewrite(
+                        question,
+                        history
+                    )
+                )
+
+            except Exception as error:
+
+                print(
+                    "[DEBUG] Query rewriting failed:",
+                    str(error),
+                    flush=True
+                )
+
+                rewritten_question = question
+
+        emotion_analysis = (
+            self.emotion_engine.analyze(question)
         )
 
         safe = self.guardrails.is_safe_input(
             rewritten_question
         )
 
+        print(
+            "[DEBUG] Semantic intent:",
+            intent,
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Context type:",
+            context_type,
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Semantic query:",
+            rewritten_question,
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Emotion:",
+            emotion_analysis["emotion"],
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Sentiment:",
+            emotion_analysis["sentiment"],
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Sentiment score:",
+            emotion_analysis["compound"],
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Emotional intensity:",
+            emotion_analysis["intensity"],
+            flush=True
+        )
+
         return {
-            "contextualized_question": rewritten_question,
+            "contextualized_question":
+                rewritten_question,
+
+            "semantic_intent": intent,
+
+            "context_type": context_type,
+
+            "emotion":
+                emotion_analysis["emotion"],
+
+            "sentiment":
+                emotion_analysis["sentiment"],
+
+            "emotion_intensity":
+                emotion_analysis["intensity"],
+
+            "sentiment_score":
+                emotion_analysis["compound"],
+
+            "detected_emotions":
+                emotion_analysis["detected_emotions"],
+
             "rejected": not safe,
+
             "rejection_reason": (
                 "" if safe else "Unsafe rewritten query"
             )
@@ -119,9 +259,20 @@ class RAGGraph:
             "prerequisite"
         )
 
-        teaching_query = any(
-            keyword in question.lower()
-            for keyword in teaching_keywords
+        semantic_intent = state.get(
+            "semantic_intent",
+            "general"
+        )
+
+        teaching_query = (
+            semantic_intent in {
+                "lesson_plan",
+                "assessment"
+            }
+            or any(
+                keyword in question.lower()
+                for keyword in teaching_keywords
+            )
         )
 
         if results and teaching_query:
@@ -164,13 +315,32 @@ class RAGGraph:
                 results = combined[:8]
 
         context = self.context_builder.build(results)
-        print("[DEBUG] Rewritten question:", question, flush=True)
-        print("[DEBUG] Teaching query:", teaching_query, flush=True)
+
+        print(
+            "[DEBUG] Rewritten question:",
+            question,
+            flush=True
+        )
+
+        print(
+            "[DEBUG] Teaching query:",
+            teaching_query,
+            flush=True
+        )
 
         for result in results:
-            print("[DEBUG] Retrieved document:", result["metadata"], flush=True)
 
-        print("[DEBUG] Retrieved context:", context, flush=True)
+            print(
+                "[DEBUG] Retrieved document:",
+                result["metadata"],
+                flush=True
+            )
+
+        print(
+            "[DEBUG] Retrieved context:",
+            context,
+            flush=True
+        )
 
         print(
             "[DEBUG] Retrieved chunks:",
@@ -180,8 +350,11 @@ class RAGGraph:
 
         return {
             "retrieved_documents": results,
+
             "context": context,
+
             "rejected": not bool(results),
+
             "rejection_reason": (
                 "" if results
                 else "No relevant documents"
@@ -199,13 +372,14 @@ class RAGGraph:
 
         return {
             "rejected": not valid,
+
             "rejection_reason": (
                 "" if valid
                 else "Insufficient evidence"
             )
         }
 
-    # Answer generation
+    # Answer generation with adaptive tone
 
     def generate(self, state):
 
@@ -216,7 +390,22 @@ class RAGGraph:
 
         tone_instructions = (
             self.tone_engine.build_instructions(
-                state["question"]
+                state["question"],
+
+                semantic_intent=state.get(
+                    "semantic_intent",
+                    "general"
+                ),
+
+                emotion=state.get(
+                    "emotion",
+                    "neutral"
+                ),
+
+                emotion_intensity=state.get(
+                    "emotion_intensity",
+                    "low"
+                )
             )
         )
 
@@ -227,9 +416,11 @@ class RAGGraph:
         response = self.llm.generate(messages)
 
         if not isinstance(response, str):
+
             response = FALLBACK_RESPONSE
 
         if not response.strip():
+
             response = FALLBACK_RESPONSE
 
         response = response.strip()
@@ -263,6 +454,7 @@ class RAGGraph:
 
         return {
             "rejected": not valid,
+
             "rejection_reason": (
                 "" if valid
                 else "Unsupported answer"
@@ -283,13 +475,29 @@ class RAGGraph:
             "answer": FALLBACK_RESPONSE
         }
 
-    # Final output formatting
+    # Final output formatting and emoji adaptation
 
     def format_output(self, state):
 
         answer = self.output_handler.format(
             state["answer"],
             state["retrieved_documents"]
+        )
+
+        answer = self.emoji_engine.apply(
+            answer=answer,
+
+            question=state["question"],
+
+            emotion=state.get(
+                "emotion",
+                "neutral"
+            ),
+
+            intent=state.get(
+                "semantic_intent",
+                "general"
+            )
         )
 
         return {
@@ -305,6 +513,7 @@ class RAGGraph:
                 HumanMessage(
                     content=state["question"]
                 ),
+
                 AIMessage(
                     content=state["answer"]
                 )
@@ -316,6 +525,7 @@ class RAGGraph:
     def route(self, state):
 
         if state.get("rejected", False):
+
             return "reject"
 
         return "continue"
